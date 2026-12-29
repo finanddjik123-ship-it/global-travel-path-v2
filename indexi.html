@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسارك العالمي للسفر — النسخة الكاملة</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --panel: rgba(10, 21, 38, 0.88);
+      --panel-2: rgba(17, 34, 59, 0.92);
+      --border: rgba(125, 211, 252, 0.24);
+      --sky: #38bdf8;
+      --mint: #22c55e;
+      --gold: #facc15;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    body {
+      direction: rtl;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 12px;
+      background: linear-gradient(-45deg, #050c18, #0d233f, #143a5e, #09182b);
+      background-size: 320% 320%;
+      animation: skyShift 18s ease infinite;
+    }
+    @keyframes skyShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .app { max-width: 1040px; margin: auto; display: grid; gap: 12px; }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .hero { text-align: center; }
+    .hero h1 { font-size: 1.45rem; color: var(--sky); margin-bottom: 6px; }
+    .hero p { font-size: 0.85rem; color: var(--muted); }
+
+    .trip-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      text-align: right;
+    }
+    label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #071222;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .route-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .flags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; font-weight: 700; }
+    .flags img { width: 28px; height: 19px; border-radius: 4px; object-fit: cover; }
+    .pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #0e2544;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn.primary { background: #0284c7; border-color: transparent; font-weight: 700; }
+
+    .flight-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(90deg, rgba(6, 14, 28, 0.92) 0%, rgba(6, 14, 28, 0.65) 55%, rgba(6, 14, 28, 0.88) 100%),
+        url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=70") center/cover no-repeat;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .flight-banner h2 { font-size: 1rem; color: #e2e8f0; margin-bottom: 6px; }
+    .price-range { font-size: 1.55rem; font-weight: 800; color: #4ade80; direction: ltr; }
+    .price-eur { font-size: 0.9rem; color: #cbd5e1; margin-top: 4px; direction: ltr; }
+
+    .two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; }
+    .section-title { font-size: 0.98rem; color: var(--sky); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+    .budget-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; margin-bottom: 10px; }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .preset-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0c1d36;
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi {
+      background: rgba(7, 17, 33, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .kpi span { display: block; font-size: 0.7rem; color: var(--muted); }
+    .kpi strong { font-size: 0.92rem; color: var(--sky); }
+    .bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sky), var(--mint));
+      transition: width 0.35s ease;
+    }
+
+    .info-cards { display: grid; gap: 8px; }
+    .info-item {
+      background: var(--panel-2);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .info-item strong { color: var(--gold); display: block; margin-bottom: 2px; font-size: 0.78rem; }
+
+    .compare-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(7, 18, 34, 0.9);
+      border: 1px dashed rgba(56, 189, 248, 0.5);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .checklist-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .checklist-head h3 { font-size: 0.98rem; color: var(--sky); }
+    .ready-badge { font-size: 0.82rem; color: #4ade80; font-weight: 700; }
+    .checks { display: grid; gap: 7px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .check-item input { width: 17px; height: 17px; accent-color: var(--mint); }
+    .check-item.done { opacity: 0.65; text-decoration: line-through; }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 780px) {
+      body { padding: 8px; }
+      .trip-bar, .two-col { grid-template-columns: 1fr; }
+      .price-range { font-size: 1.28rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="box hero">
+      <h1>مسارك العالمي للسفر ✈️</h1>
+      <p>اختر بلد الانطلاق، الوجهة، وسبب السفر لتظهر لك التأشيرة، التجنيس، الأسعار التقريبية، وحاسبة الميزانية.</p>
+
+      <div class="trip-bar">
+        <div>
+          <label for="fromSelect">من أين ستسافر؟</label>
+          <select id="fromSelect"></select>
+        </div>
+        <div>
+          <label for="toSelect">إلى أين؟</label>
+          <select id="toSelect"></select>
+        </div>
+        <div>
+          <label for="reasonSelect">لماذا تريد السفر؟</label>
+          <select id="reasonSelect">
+            <option value="سياحة وترفيه">سياحة وترفيه</option>
+            <option value="دراسة جامعية">دراسة جامعية</option>
+            <option value="عمل وإقامة">عمل وإقامة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="route-strip">
+        <div class="flags">
+          <img id="fromFlag" alt="" />
+          <span id="fromName">الجزائر</span>
+          <span>←</span>
+          <img id="toFlag" alt="" />
+          <span id="toName">إيطاليا</span>
+          <span class="pill" id="reasonPill">سياحة وترفيه</span>
+          <span class="pill" id="timeDiff">فارق التوقيت</span>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="copyBtn" type="button">📋 نسخ ملخص المسار</button>
+          <button class="btn" id="compareBtn" type="button">⚖️ قارن مع دولة أخرى</button>
+        </div>
+      </div>
+
+      <div class="compare-box" id="compareBox"></div>
+    </section>
+
+    <section class="flight-banner">
+      <h2>متوسط أسعار الطائرات (ذهاب وعودة)</h2>
+      <div class="price-range" id="usdRange">$300 - $550</div>
+      <div class="price-eur" id="eurRange">€275 - €505</div>
+    </section>
+
+    <section class="two-col">
+      <div class="box">
+        <div class="section-title">
+          <span>💰 حاسبة الميزانية والتغطية</span>
+          <select id="currencySelect" style="width:auto;padding:4px 8px;font-size:0.78rem;">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+          </select>
+        </div>
+        <div class="budget-row">
+          <div>
+            <label for="budgetInput">الميزانية المتاحة</label>
+            <input id="budgetInput" type="number" min="0" step="250" value="5000" />
+          </div>
+          <button class="btn" id="resetBtn" type="button">إعادة</button>
+        </div>
+        <div class="presets">
+          <button class="preset-btn" data-val="3000" type="button">3,000</button>
+          <button class="preset-btn" data-val="10000" type="button">10,000</button>
+          <button class="preset-btn" data-val="25000" type="button">25,000</button>
+          <button class="preset-btn" data-val="50000" type="button">50,000</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>التكلفة/شهر</span><strong id="kpiMonthly">-</strong></div>
+          <div class="kpi"><span>الميزانية</span><strong id="kpiBudget">-</strong></div>
+          <div class="kpi"><span>التغطية</span><strong id="kpiMonths">-</strong></div>
+        </div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-bottom:5px;" id="coverageText">تغطية سنة كاملة: 0%</div>
+        <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+
+      <div class="box">
+        <div class="section-title"><span>🛂 تفاصيل الوجهة</span></div>
+        <div class="info-cards" id="destinationInfo"></div>
+      </div>
+    </section>
+
+    <section class="box">
+      <div class="checklist-head">
+        <h3>📋 قائمة تجهيز ملف التأشيرة (الفيزا)</h3>
+        <div class="ready-badge" id="readyBadge">0% جاهز (0/5)</div>
+      </div>
+      <div class="checks" id="checksList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">تم نسخ ملخص المسار</div>
+
+  <script>
+    const STORAGE_KEY = "global_travel_path_v2_full";
+    const EUR_RATE = 0.92;
+    const COUNTRIES = [
+      { code: "dz", name: "الجزائر", tz: 1, baseFlight: 260, monthlyUsd: 650, visa: "حسب الوجهة", nat: "مسار محلي للمقارنة", plan: "مناسبة لقياس الفارق الشرائي قبل السفر." },
+      { code: "it", name: "إيطاليا", tz: 1, baseFlight: 420, monthlyUsd: 1650, visa: "شنغن / دراسة D / عمل", nat: "10 سنوات إقامة قانونية", plan: "تجهيز الملف والترجمة والمنح قبل الموعد بـ 6 أشهر." },
+      { code: "fr", name: "فرنسا", tz: 1, baseFlight: 440, monthlyUsd: 1900, visa: "شنغن / Campus France / عمل", nat: "5 سنوات إقامة قانونية", plan: "إثبات اللغة والقدرة المالية وحجز المواعيد مبكراً." },
+      { code: "es", name: "إسبانيا", tz: 1, baseFlight: 390, monthlyUsd: 1550, visa: "شنغن / دراسة / عمل", nat: "سنتان لبلدان محددة أو 10 سنوات", plan: "تأمين طبي شامل وكشف حساب واضح." },
+      { code: "de", name: "ألمانيا", tz: 1, baseFlight: 460, monthlyUsd: 1850, visa: "تأشيرة وطنية / دراسة / عمل", nat: "5 سنوات إقامة قانونية (بشروط)", plan: "حساب مغلق أو كفالة معتمدة حسب نوع المسار." },
+      { code: "gb", name: "بريطانيا", tz: 0, baseFlight: 560, monthlyUsd: 2400, visa: "Standard Visitor / Student / Skilled Worker", nat: "5 سنوات إقامة ثم ILR ثم الجنسية", plan: "فحص المتطلبات المالية واللغة بدقة." },
+      { code: "tr", name: "تركيا", tz: 3, baseFlight: 320, monthlyUsd: 1050, visa: "إلكترونية أو إقامة حسب الجنسية", nat: "5 سنوات إقامة متصلة أو مسارات استثمار", plan: "مقارنة تكلفة السكن في إسطنبول مقابل المدن الأخرى." },
+      { code: "us", name: "الولايات المتحدة", tz: -5, baseFlight: 880, monthlyUsd: 2600, visa: "B1/B2 / F-1 / عمل", nat: "5 سنوات بعد البطاقة الخضراء", plan: "الاستعداد للمقابلة القنصلية والوثائق الأكاديمية." },
+      { code: "ca", name: "كندا", tz: -5, baseFlight: 840, monthlyUsd: 2200, visa: "TRV / تصريح دراسة / Express Entry", nat: "3 سنوات خلال 5 سنوات", plan: "رفع نقاط اللغة والخبرة المهنية." },
+      { code: "ae", name: "الإمارات", tz: 4, baseFlight: 520, monthlyUsd: 2300, visa: "سياحة / عمل / إقامة ذهبية", nat: "مسارات استثنائية حسب الفئة", plan: "حساب تكلفة الإيجار والمواصلات السنوية." },
+      { code: "sa", name: "السعودية", tz: 3, baseFlight: 480, monthlyUsd: 1700, visa: "عمرة / سياحة / عمل", nat: "نظام النقاط للإقامة المميزة أو مسارات خاصة", plan: "التحقق من صلاحية الجواز واللقاحات المطلوبة." },
+      { code: "qa", name: "قطر", tz: 3, baseFlight: 540, monthlyUsd: 2100, visa: "سياحة / عمل / إقامة", nat: "إقامة طويلة الأمد حسب الضوابط", plan: "مراجعة عقود العمل أو السكن قبل الوصول." }
+    ];
+
+    const DOCS = [
+      "تأشيرة شنغن (Schengen) / ملف القنصلية",
+      "جواز سفر ساري المفعول لمدة لا تقل عن 6 أشهر",
+      "كشف حساب بنكي لآخر 3–6 أشهر",
+      "تأمين سفر طبي (30,000 يورو)",
+      "حجز فندقي أو سكن وتذكرة طيران مبدئية"
+    ];
+
+    const fromEl = document.getElementById("fromSelect");
+    const toEl = document.getElementById("toSelect");
+    const reasonEl = document.getElementById("reasonSelect");
+    const currencyEl = document.getElementById("currencySelect");
+    const budgetEl = document.getElementById("budgetInput");
+    const checksEl = document.getElementById("checksList");
+    const compareBox = document.getElementById("compareBox");
+    const toast = document.getElementById("toast");
+
+    let checked = [false, false, false, false, false];
+    let showCompare = false;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function fmt(usd) {
+      if (currencyEl.value === "EUR") return `${Math.round(usd * EUR_RATE).toLocaleString()} €`;
+      return `${Math.round(usd).toLocaleString()} $`;
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        from: fromEl.value,
+        to: toEl.value,
+        reason: reasonEl.value,
+        currency: currencyEl.value,
+        budgetUsd: Number(budgetEl.value || 0),
+        checked
+      }));
+    }
+
+    function renderChecks() {
+      checksEl.innerHTML = DOCS.map((doc, i) => `
+        <label class="check-item ${checked[i] ? "done" : ""}">
+          <input type="checkbox" data-i="${i}" ${checked[i] ? "checked" : ""} />
+          <span>${doc}</span>
+        </label>
+      `).join("");
+
+      const doneCount = checked.filter(Boolean).length;
+      const pct = Math.round((doneCount / DOCS.length) * 100);
+      document.getElementById("readyBadge").textContent = `${pct}% جاهز (${doneCount}/${DOCS.length})`;
+
+      checksEl.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          checked[Number(cb.dataset.i)] = cb.checked;
+          save();
+          renderChecks();
+        });
+      });
+    }
+
+    function render() {
+      const fromC = COUNTRIES.find(c => c.code === fromEl.value) || COUNTRIES[0];
+      const toC = COUNTRIES.find(c => c.code === toEl.value) || COUNTRIES[1];
+      const reason = reasonEl.value;
+      const budgetUsd = Math.max(0, Number(budgetEl.value || 0));
+
+      document.getElementById("fromFlag").src = `https://flagcdn.com/w40/${fromC.code}.png`;
+      document.getElementById("toFlag").src = `https://flagcdn.com/w40/${toC.code}.png`;
+      document.getElementById("fromName").textContent = fromC.name;
+      document.getElementById("toName").textContent = toC.name;
+      document.getElementById("reasonPill").textContent = reason;
+
+      const diff = toC.tz - fromC.tz;
+      document.getElementById("timeDiff").textContent = diff === 0 ? "نفس التوقيت" : `فارق ${Math.abs(diff)} س`;
+
+      const mult = reason === "سياحة وترفيه" ? 1 : reason === "دراسة جامعية" ? 1.15 : 1.1;
+      const base = Math.max(fromC.baseFlight, toC.baseFlight);
+      const minUsd = Math.round(base * 0.72 * mult);
+      const maxUsd = Math.round(base * 1.28 * mult);
+
+      document.getElementById("usdRange").textContent = `$${maxUsd} - $${minUsd}`;
+      document.getElementById("eurRange").textContent = `€${Math.round(maxUsd * EUR_RATE)} - €${Math.round(minUsd * EUR_RATE)}`;
+
+      const months = toC.monthlyUsd > 0 ? budgetUsd / toC.monthlyUsd : 0;
+      const pct = Math.min(100, Math.round((months / 12) * 100));
+      document.getElementById("kpiMonthly").textContent = fmt(toC.monthlyUsd);
+      document.getElementById("kpiBudget").textContent = fmt(budgetUsd);
+      document.getElementById("kpiMonths").textContent = `${months.toFixed(1)} شهر`;
+      document.getElementById("coverageText").textContent = `تغطية سنة كاملة في ${toC.name}: ${pct}%`;
+      document.getElementById("barFill").style.width = `${pct}%`;
+
+      document.getElementById("destinationInfo").innerHTML = `
+        <div class="info-item"><strong>التأشيرة</strong>${toC.visa}</div>
+        <div class="info-item"><strong>مسار التجنيس</strong>${toC.nat}</div>
+        <div class="info-item"><strong>ملاحظة عملية</strong>${toC.plan}</div>
+      `;
+
+      if (showCompare) {
+        const alt = COUNTRIES.find(c => c.code !== toC.code && c.code !== fromC.code) || COUNTRIES[2];
+        const altMin = Math.round(alt.baseFlight * 0.75);
+        const altMax = Math.round(alt.baseFlight * 1.25);
+        compareBox.style.display = "block";
+        compareBox.innerHTML = `
+          <strong>مقارنة سريعة: ${toC.name} مقابل ${alt.name}</strong><br>
+          • ${alt.name}: ${alt.visa} — التجنيس: ${alt.nat}<br>
+          • التكلفة الشهرية: ~${fmt(alt.monthlyUsd)} — تقدير الطيران: $${altMin} - $${altMax} (€${Math.round(altMin * EUR_RATE)} - €${Math.round(altMax * EUR_RATE)})
+        `;
+      } else {
+        compareBox.style.display = "none";
+      }
+
+      save();
+    }
+
+    function init() {
+      fromEl.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+      toEl.innerHTML = COUNTRIES.map(c => `<option value="${c.code}">${c.name}</option>`).join("");
+      fromEl.value = "dz";
+      toEl.value = "it";
+
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (s.from && COUNTRIES.some(c => c.code === s.from)) fromEl.value = s.from;
+        if (s.to && COUNTRIES.some(c => c.code === s.to)) toEl.value = s.to;
+        if (s.reason) reasonEl.value = s.reason;
+        if (s.currency === "EUR" || s.currency === "USD") currencyEl.value = s.currency;
+        if (typeof s.budgetUsd === "number") budgetEl.value = s.budgetUsd;
+        if (Array.isArray(s.checked) && s.checked.length === DOCS.length) checked = s.checked;
+      } catch (_) {}
+
+      renderChecks();
+      render();
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const fromC = COUNTRIES.find(c => c.code === fromEl.value);
+      const toC = COUNTRIES.find(c => c.code === toEl.value);
+      const done = checked.filter(Boolean).length;
+      const text = `المسار: ${fromC.name} ← ${toC.name} | السبب: ${reasonEl.value} | الميزانية: ${fmt(Number(budgetEl.value || 0))} | الجاهزية: ${done}/${DOCS.length}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast("تم نسخ ملخص المسار");
+    });
+
+    document.getElementById("compareBtn").addEventListener("click", () => {
+      showCompare = !showCompare;
+      render();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      budgetEl.value = 5000;
+      currencyEl.value = "USD";
+      render();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        budgetEl.value = btn.dataset.val;
+        render();
+      });
+    });
+
+    [fromEl, toEl, reasonEl, currencyEl].forEach(el => el.addEventListener("change", render));
+    budgetEl.addEventListener("input", render);
+    init();
+  </script>
+</body>
+</html>
